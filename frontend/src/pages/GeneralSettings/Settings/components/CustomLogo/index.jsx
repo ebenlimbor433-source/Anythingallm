@@ -4,6 +4,7 @@ import showToast from "@/utils/toast";
 import { useEffect, useRef, useState } from "react";
 import { Plus } from "@phosphor-icons/react";
 import { useTranslation } from "react-i18next";
+import { REFETCH_LOGO_EVENT } from "@/LogoContext";
 
 export default function CustomLogo() {
   const { t } = useTranslation();
@@ -39,6 +40,7 @@ export default function CustomLogo() {
 
     const { logoURL } = await System.fetchLogo();
     _setLogo(logoURL);
+    window.dispatchEvent(new Event(REFETCH_LOGO_EVENT));
 
     showToast("Image uploaded successfully.", "success");
     setIsDefaultLogo(false);
@@ -60,6 +62,7 @@ export default function CustomLogo() {
 
     const { logoURL } = await System.fetchLogo();
     _setLogo(logoURL);
+    window.dispatchEvent(new Event(REFETCH_LOGO_EVENT));
 
     showToast("Image successfully removed.", "success");
   };
